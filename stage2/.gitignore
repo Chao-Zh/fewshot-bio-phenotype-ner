@@ -15,7 +15,8 @@ lexicon_aug.json
 hpo_subgraph.json
 metrics.json
 cv_recall.json
-lexicon_scale_recall.*
+lexicon_scale_recall.json
+lexicon_scale_recall.md
 exp_*_recall.json
 baseline_report.md
 lexicon_aug_report.md
