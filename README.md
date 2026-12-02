@@ -2,17 +2,18 @@
 
 面向「天池医学表型识别」NER 任务的一站式数据预处理工程，对应整体流程中的**数据预处理**阶段。
 
-## 项目总览（三阶段流水线）
+## 项目总览（四阶段流水线）
 
-本仓库是「面向生物医学全文的表型概念识别」的分阶段实现，三个子方向各自独立可跑：
+本仓库是「面向生物医学全文的表型概念识别」的分阶段实现，四个子方向各自独立可跑：
 
 | 阶段 | 目录 | 任务 | 核心产出 |
 | --- | --- | --- | --- |
 | 阶段一 | `medical_ner_preprocess/` + 根目录入口脚本 | 数据预处理 | 清洗 / 切窗 / 划分 / episode 后的标准数据集、Dataloader、统计报告 |
 | 阶段二 | `stage2/` | 候选生成 + 无学习基线 | HPO 词表、Aho-Corasick 候选、名词短语粗召回、外推召回曲线 |
 | 阶段三 | `stage3/` | 候选重排 + 边界校正 | BioBERT / PubmedBERT 5 折训练与评测、指标报告 |
+| 阶段四 | `stage4/` | 优化器替换 + 等价性检验 | AdamW → Muon 受控替换、预注册 δ=0.01 的 TOST 等价性判定、谱范数验证与兼容性探针 |
 
-> 本 README 主体描述**阶段一**；阶段二、三的用法见各自目录下的 `README.md` 与 `DELIVERY.md`。
+> 本 README 主体描述**阶段一**；阶段二、三、四的用法见各自目录下的 `README.md` 与 `DELIVERY.md`。
 
 ## 核心能力
 
@@ -56,12 +57,21 @@ fewshot-bio-phenotype-ner/
 │   ├── requirements.txt
 │   └── code/                       # HPO 词表 + Aho-Corasick 匹配 + 名词短语粗召回
 │
-└── stage3/                         # 阶段三：候选重排 + 边界校正
-    ├── README.md / DELIVERY.md
+├── stage3/                         # 阶段三：候选重排 + 边界校正
+│   ├── README.md / DELIVERY.md
+│   ├── requirements.txt
+│   ├── docs/CODE_GUIDE.md
+│   └── code/                       # 5 折构建 / 训练 / 评测 / 报告
+│
+└── stage4/                         # 阶段四：优化器替换 + 等价性检验
+    ├── README.md / DELIVERY.md / PLAN.md   # PLAN.md 为预注册方案（δ 早于数据）
     ├── requirements.txt
-    ├── docs/CODE_GUIDE.md
-    └── code/                       # 5 折构建 / 训练 / 评测 / 报告
+    ├── code/                       # Muon 实现 / 训练入口 / 等价性统计 / 验证探针
+    └── report/                     # 主报告(docx/pdf/md) + equivalence.json + 图
 ```
+
+> `stage4/` 复用 `stage3/code` 的 `common / dataset / model / evaluate`，只替换优化器；
+> 若阶段三代码放在别处，用环境变量 `STAGE3_CODE` 指定。
 
 ## 快速开始（真实 PatientPheX 数据）
 

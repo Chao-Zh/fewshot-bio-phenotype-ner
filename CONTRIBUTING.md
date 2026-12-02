@@ -8,6 +8,7 @@
 medical_ner_preprocess/   阶段一：数据预处理核心包（Python 包，来回相对导入）
 stage2/                   阶段二：候选生成 + 无学习基线（code/ 下放源码）
 stage3/                   阶段三：候选重排 + 边界校正（code/ + docs/）
+stage4/                   阶段四：优化器替换 + 等价性检验（code/ + report/）
 ```
 
 - **阶段一核心模块必须放在 `medical_ner_preprocess/` 内**，因为模块间使用 `from .xxx import` 相对导入；放到根目录会直接破坏 `import`。
