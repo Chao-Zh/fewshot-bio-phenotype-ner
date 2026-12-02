@@ -1,0 +1,38 @@
+# ---- 保密数据 / 模型权重：永不入库 ----
+data/
+models/
+raw/
+stage2/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.jsonl
+*.obo
+*.zip
+PatientPheX-*
+
+# ---- 训练产物：本地生成，不入库（见根目录 CONTRIBUTING §2）----
+# 79 个 run 的 metrics.json / train_log.csv 属运行产物；
+# 结论性证据已随 report/equivalence.json 入库，日志可用 code/train_exp4.py 复现。
+runs/
+runs/*/best.pt
+runs/*/checkpoint*.pt
+runs/*/test_pred.jsonl
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# ---- 系统与编辑器 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.log
