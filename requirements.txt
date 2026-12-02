@@ -1,0 +1,11 @@
+# ===== 阶段一：数据预处理（medical_ner_preprocess）=====
+# 核心包仅依赖 Python 标准库，无需额外安装即可运行。
+#   Python >= 3.8（实测 3.12 / 3.13）
+
+# 可选：启用带统计加速的 numpy 回退路径
+# numpy>=1.21
+
+# 可选：安装后自动启用 PyTorch Dataset / DataLoader（否则回退到 numpy/纯 Python）
+# torch>=1.10
+#   CPU 版安装：
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu

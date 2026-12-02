@@ -2,6 +2,18 @@
 
 面向「天池医学表型识别」NER 任务的一站式数据预处理工程，对应整体流程中的**数据预处理**阶段。
 
+## 项目总览（三阶段流水线）
+
+本仓库是「面向生物医学全文的表型概念识别」的分阶段实现，三个子方向各自独立可跑：
+
+| 阶段 | 目录 | 任务 | 核心产出 |
+| --- | --- | --- | --- |
+| 阶段一 | `medical_ner_preprocess/` + 根目录入口脚本 | 数据预处理 | 清洗 / 切窗 / 划分 / episode 后的标准数据集、Dataloader、统计报告 |
+| 阶段二 | `stage2/` | 候选生成 + 无学习基线 | HPO 词表、Aho-Corasick 候选、名词短语粗召回、外推召回曲线 |
+| 阶段三 | `stage3/` | 候选重排 + 边界校正 | BioBERT / PubmedBERT 5 折训练与评测、指标报告 |
+
+> 本 README 主体描述**阶段一**；阶段二、三的用法见各自目录下的 `README.md` 与 `DELIVERY.md`。
+
 ## 核心能力
 
 | 工作项                           | 实现模块                         | 说明                                                                             |
@@ -16,25 +28,39 @@
 ## 目录结构
 
 ```
-.
-├── medical_ner_preprocess/     # 核心包
-│   ├── config.py               # 配置与超参
-│   ├── schema.py               # 统一数据模型
-│   ├── formats.py              # 格式自动检测与解析
-│   ├── analyzer.py             # 数据分析
-│   ├── cleaner.py              # 清洗
-│   ├── slicer.py               # 滑动窗口
-│   ├── splitter.py             # 集合划分
-│   ├── episode.py              # Few-NERD episode 采样
-│   ├── dataset.py              # Dataset / DataLoader
-│   ├── reporter.py             # 统计报告
-│   └── pipeline.py             # 端到端编排
-├── patientpheX_adapter.py      # 真实 PatientPheX JSONL → Sample 转换器
-├── run_real_pipeline.py        # 真实数据全流程入口（80篇）
-├── build_200_dataset.py        # 构建 200 篇带标注数据集（4:1:5 划分）
-├── run_pipeline.py             # 通用管线 CLI（接受任意 JSON/BIO 输入）
-├── requirements.txt            # 依赖说明（核心包仅需标准库）
-└── README.md
+fewshot-bio-phenotype-ner/
+├── README.md                       # 项目总览（本文件）
+├── LICENSE
+├── .gitignore / .gitattributes     # 忽略规则 / 行尾规范
+├── requirements.txt                # 阶段一依赖（核心包仅需标准库）
+│
+├── medical_ner_preprocess/         # 阶段一：数据预处理核心包
+│   ├── config.py                   # 配置与超参
+│   ├── schema.py                   # 统一数据模型
+│   ├── formats.py                  # 格式自动检测与解析
+│   ├── analyzer.py                 # 数据分析
+│   ├── cleaner.py                  # 清洗
+│   ├── slicer.py                   # 滑动窗口
+│   ├── splitter.py                 # 集合划分
+│   ├── episode.py                  # Few-NERD episode 采样
+│   ├── dataset.py                  # Dataset / DataLoader
+│   ├── reporter.py                 # 统计报告
+│   └── pipeline.py                 # 端到端编排
+├── patientpheX_adapter.py          # 真实 PatientPheX JSONL → Sample 转换器
+├── run_real_pipeline.py            # 真实数据全流程入口（80 篇）
+├── build_200_dataset.py            # 构建 200 篇带标注数据集（4:1:5 划分）
+├── run_pipeline.py                 # 通用管线 CLI（接受任意 JSON/BIO 输入）
+│
+├── stage2/                         # 阶段二：候选生成 + 无学习基线
+│   ├── README.md / DELIVERY.md
+│   ├── requirements.txt
+│   └── code/                       # HPO 词表 + Aho-Corasick 匹配 + 名词短语粗召回
+│
+└── stage3/                         # 阶段三：候选重排 + 边界校正
+    ├── README.md / DELIVERY.md
+    ├── requirements.txt
+    ├── docs/CODE_GUIDE.md
+    └── code/                       # 5 折构建 / 训练 / 评测 / 报告
 ```
 
 ## 快速开始（真实 PatientPheX 数据）
