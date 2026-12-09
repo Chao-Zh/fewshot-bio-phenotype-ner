@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-12-08 23:33:07",
+  "source": "stage5/runs/*/metrics.json",
+  "completed_runs": 115,
+  "planned_runs": 135,
+  "per_arm_counts": {
+    "s5_adamw": 15,
+    "e2_d0": 15,
+    "e2_d1": 15,
+    "e3_randomneg": 15,
+    "e4_nobnd": 15,
+    "e7_filtered": 15,
+    "e5_win510s128": 15,
+    "e5_win510s256": 10,
+    "e5_trunc": 0
+  },
+  "last_completion_time": "2026-12-08 23:31:50",
+  "note": "Training stopped after run f4_biobert_D2_s7_e5_win510s256 landed. Re-run run_stage5.py to resume skipped runs."
+}

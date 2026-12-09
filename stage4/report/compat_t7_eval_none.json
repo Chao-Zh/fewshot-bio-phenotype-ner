@@ -1,0 +1,42 @@
+{
+  "n_params": 108313348,
+  "batch": 4,
+  "length": 384,
+  "sample": [
+    "encoder.encoder.layer.0.attention.self.query.weight",
+    "encoder.encoder.layer.6.attention.self.query.weight",
+    "encoder.encoder.layer.11.attention.self.query.weight"
+  ],
+  "train_mode": false,
+  "amp": "none",
+  "rows": [
+    {
+      "param": "encoder.encoder.layer.0.attention.self.query.weight",
+      "cos_grad": 1.0,
+      "cos_update": 1.0,
+      "rel_err": 5.573689232316815e-05,
+      "dW_norm": 0.0024618583265691996
+    },
+    {
+      "param": "encoder.encoder.layer.6.attention.self.query.weight",
+      "cos_grad": 1.0,
+      "cos_update": 1.0000001192092896,
+      "rel_err": 7.266900166070934e-05,
+      "dW_norm": 0.00168487592600286
+    },
+    {
+      "param": "encoder.encoder.layer.11.attention.self.query.weight",
+      "cos_grad": 1.0,
+      "cos_update": 1.0,
+      "rel_err": 0.00020883025075458785,
+      "dW_norm": 0.0005833355244249105
+    }
+  ],
+  "min_cos_grad": 1.0,
+  "min_cos_update": 1.0,
+  "max_rel_err": 0.00020883025075458785,
+  "loss_accum": 2.5833994150161743,
+  "loss_single": 2.5833992958068848,
+  "loss_gap": 1.1920928955078125e-07,
+  "pass_": true
+}
