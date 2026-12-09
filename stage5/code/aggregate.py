@@ -198,13 +198,15 @@ def main():
     L.append("| --- | ---: | ---: | ---: | --- |")
     for k, v in abl.items():
         L.append(f"| {k} | {v['n']} | {v['mean']:+.5f} | "
-                 f"[{v['lo']:+.5f}, {v['hi']:+.5f}] | {'同向' if v['same_sign'] else '混合'} |")
+                 f"[{v['lo']:+.5f}, {v['hi']:+.5f}] | {'同向' if v['same_sign'] else '未能判定方向'} |")
     L.append("")
     L.append("E0 为各 run 自带的无学习基线，均值为 "
              f"{statistics.mean([r['e0'] for r in rows if r['e0']]):.4f}。"
              "E1 使用 stage3 README 的五折单种子结果，不并入 15 次统计。")
     L.append("")
     L.append("## 4. 扩展指标")
+    L.append("")
+    L.append("HPO 映射准确率按边界完全匹配的预测统计，分母为全部阶段五 run 的边界正确匹配总数，不是去重后的文档数。分支 F1 同样汇总全部 run。")
     L.append("")
     if extended:
         L.append(f"- HPO 映射准确率：{extended.get('hpo_mapping_accuracy', 0):.4f}")
@@ -214,6 +216,8 @@ def main():
         L.append("待 `stage5/code/predict_extended.py` 落盘逐样本预测后计算。")
     L.append("")
     L.append("## 5. 错误分布")
+    L.append("")
+    L.append("图中展示 S5-A、阶段四 B Muon 和 E2-D0 三臂在测试折上的错误合计，用于对照主要误差来源。")
     L.append("")
     L.append("![错误五分类分布](error_distribution.svg)")
     L.append("")
